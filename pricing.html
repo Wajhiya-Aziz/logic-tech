@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Tech - Website Development Packages & Pricing</title>
+  <meta name="description" content="Choose from our Static, Dynamic, and E-Commerce website development packages. Premium hosting solutions for businesses of all sizes.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Pricing Page Custom Styles -->
+  <style>
+    .pricing-hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .scroll-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 2rem;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: float-down 2s ease-in-out infinite;
+    }
+
+    .scroll-indicator i {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+    }
+
+    @keyframes float-down {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(8px); opacity: 0.6; }
+    }
+
+    .plan-icon-lg {
+      width: 36px;
+      height: 36px;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-card.highlighted .plan-icon-lg {
+      color: var(--primary-light);
+    }
+
+    .why-section {
+      background: rgba(17, 24, 39, 0.1);
+    }
+
+    .cta-section {
+      padding: 5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(59, 130, 246, 0.08), transparent 60%),
+                  radial-gradient(ellipse 40% 40% at 50% 50%, rgba(34, 211, 238, 0.05), transparent 50%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .cta-desc {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .hosting-section {
+      background: rgba(17, 24, 39, 0.2);
+    }
+
+    .pricing-card .btn {
+      margin-top: auto;
+    }
+
+    @media (max-width: 1024px) {
+      .pricing-card.highlighted {
+        grid-column: span 2;
+        justify-self: center;
+        width: 100%;
+        max-width: 500px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cta-title {
+        font-size: 1.8rem;
+      }
+      .cta-desc {
+        font-size: 1rem;
+      }
+      .cta-section {
+        padding: 3.5rem 0;
+      }
+      .pricing-card.highlighted {
+        grid-column: span 1;
+        max-width: 100%;
+        transform: none;
+      }
+      .pricing-card.highlighted:hover {
+        transform: translateY(-8px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cta-title {
+        font-size: 1.5rem;
+      }
+      .cta-desc {
+        font-size: 0.9rem;
+      }
+      .cta-section {
+        padding: 3rem 0;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Page Preloader -->
+  <div class="preloader">
+    <div class="loader-logo">Logic<span>Tech</span><div class="logo-dot" style="display:inline-block; margin-left:3px;"></div></div>
+    <div class="loader-ring"></div>
+    <div class="loader-percentage">0%</div>
+  </div>
+
+  <!-- Floating Background Blobs -->
+  <div class="bg-glow-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">
+        Logic<span>Tech</span>
+        <div class="logo-dot"></div>
+      </a>
+
+      <nav class="nav-links" id="site-nav">
+        <ul class="nav-links-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li class="active"><a href="pricing.html">Hosting & Pricing</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-mobile-actions">
+          <div class="currency-selector currency-selector-mobile">
+            <select class="currency-dropdown" aria-label="Select currency">
+              <option value="PKR">₨ PKR</option>
+              <option value="USD">$ USD</option>
+              <option value="CAD">C$ CAD</option>
+              <option value="GBP">£ GBP</option>
+              <option value="AED">د.إ AED</option>
+              <option value="EUR">€ EUR</option>
+            </select>
+          </div>
+          <a href="contact.html" class="btn btn-accent btn-block">Get Free Quote</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-selector">
+          <select class="currency-dropdown" aria-label="Select currency">
+            <option value="PKR">₨ PKR</option>
+            <option value="USD">$ USD</option>
+            <option value="CAD">C$ CAD</option>
+            <option value="GBP">£ GBP</option>
+            <option value="AED">د.إ AED</option>
+            <option value="EUR">€ EUR</option>
+          </select>
+        </div>
+        <a href="contact.html" class="btn btn-primary btn-header-cta">Get Free Quote</a>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <main>
+    <!-- PRICING HERO SECTION -->
+    <section class="pricing-hero">
+      <div class="container">
+        <h1 class="pricing-hero-title gradient-text reveal-up">Website Development Packages</h1>
+        <p class="section-desc reveal-up about-hero-desc">Choose the perfect website package for your business. Whether you're a startup, small business, or enterprise, we have a solution tailored to your needs.</p>
+        
+        <div class="pricing-hero-btns reveal-up">
+          <a href="contact.html" class="btn btn-accent btn-lg">Get Free Quote <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <div class="scroll-indicator reveal-up">
+          <span>Scroll</span>
+          <i data-lucide="chevron-down"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBSITE DEVELOPMENT PRICING SECTION -->
+    <section class="section-padding" style="padding-top: 0;">
+      <div class="container">
+        <div class="pricing-grid reveal-stagger-parent">
+          
+          <!-- Static Website -->
+          <div class="pricing-card glassmorphism reveal-stagger-item">
+            <i data-lucide="layout" class="plan-icon-lg"></i>
+            <div class="plan-name">STATIC WEBSITE</div>
+            <div class="plan-description">Suitable for startups and portfolios.</div>
+            
+            <div class="price-val-wrap">
+              <span class="price-currency">₨</span>
+              <span class="price-val" data-usd-yearly="83" data-pkr-yearly="25000">25,000</span>
+            </div>
+            
+            <ul class="pricing-features-list">
+              <li><i data-lucide="check"></i> Up to 5 Pages</li>
+              <li><i data-lucide="check"></i> Responsive Design</li>
+              <li><i data-lucide="check"></i> Contact Form</li>
+              <li><i data-lucide="check"></i> Basic SEO Setup</li>
+              <li><i data-lucide="check"></i> Fast Loading</li>
+              <li><i data-lucide="check"></i> Social Media Links</li>
+              <li><i data-lucide="check"></i> Free Support</li>
+            </ul>
+            
+            <a href="contact.html" class="btn btn-secondary">Get Quote</a>
+          </div>
+
+          <!-- Dynamic Website (Highlighted) -->
+          <div class="pricing-card glassmorphism highlighted reveal-stagger-item">
+            <div class="popular-tag">Most Popular</div>
+            <i data-lucide="settings" class="plan-icon-lg"></i>
+            <div class="plan-name gradient-text-alt" style="font-weight: 800;">DYNAMIC WEBSITE</div>
+            <div class="plan-description">Suitable for growing businesses.</div>
+            
+            <div class="price-val-wrap">
+              <span class="price-currency">₨</span>
+              <span class="price-val" data-usd-yearly="167" data-pkr-yearly="50000">50,000</span>
+            </div>
+            
+            <ul class="pricing-features-list">
+              <li><i data-lucide="check"></i> Up to 15 Pages</li>
+              <li><i data-lucide="check"></i> Admin Panel</li>
+              <li><i data-lucide="check"></i> Database Integration</li>
+              <li><i data-lucide="check"></i> User Management</li>
+              <li><i data-lucide="check"></i> Advanced SEO Setup</li>
+              <li><i data-lucide="check"></i> Responsive Design</li>
+              <li><i data-lucide="check"></i> Analytics Integration</li>
+              <li><i data-lucide="check"></i> Free Support</li>
+            </ul>
+            
+            <a href="contact.html" class="btn btn-accent btn-plan">Get Quote</a>
+          </div>
+
+          <!-- E-Commerce Website -->
+          <div class="pricing-card glassmorphism reveal-stagger-item">
+            <i data-lucide="shopping-bag" class="plan-icon-lg"></i>
+            <div class="plan-name">E-COMMERCE WEBSITE</div>
+            <div class="plan-description">Suitable for online stores.</div>
+            
+            <div class="price-val-wrap">
+              <span class="price-currency">₨</span>
+              <span class="price-val" data-usd-yearly="300" data-pkr-yearly="90000">90,000</span>
+            </div>
+            
+            <ul class="pricing-features-list">
+              <li><i data-lucide="check"></i> Unlimited Products</li>
+              <li><i data-lucide="check"></i> Shopping Cart</li>
+              <li><i data-lucide="check"></i> Order Management</li>
+              <li><i data-lucide="check"></i> Inventory Management</li>
+              <li><i data-lucide="check"></i> Customer Accounts</li>
+              <li><i data-lucide="check"></i> Payment Integration</li>
+              <li><i data-lucide="check"></i> Admin Dashboard</li>
+              <li><i data-lucide="check"></i> Advanced SEO</li>
+            </ul>
+            
+            <a href="contact.html" class="btn btn-secondary">Get Quote</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE LOGIC TECH SECTION -->
+    <section class="section-padding why-section" id="why-choose-us">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Value Proposition</span>
+          <h2 class="section-title">Why Choose Logic Tech</h2>
+          <p class="section-desc">We deliver premium digital solutions engineered for speed, scalability, security, and long-term business success.</p>
+        </div>
+
+        <div class="choose-grid reveal-stagger-parent">
+          <div class="choose-card glassmorphism reveal-stagger-item">
+            <div class="choose-icon-wrap"><i data-lucide="code-2"></i></div>
+            <h3>Experienced Developers</h3>
+            <p>Our skilled engineers bring years of expertise in building high-performance web solutions using modern frameworks and best practices.</p>
+          </div>
+
+          <div class="choose-card glassmorphism reveal-stagger-item">
+            <div class="choose-icon-wrap"><i data-lucide="cpu"></i></div>
+            <h3>Modern Technologies</h3>
+            <p>We leverage cutting-edge tools, frameworks, and cloud platforms to deliver robust and scalable digital products.</p>
+          </div>
+
+          <div class="choose-card glassmorphism reveal-stagger-item">
+            <div class="choose-icon-wrap"><i data-lucide="dollar-sign"></i></div>
+            <h3>Affordable Pricing</h3>
+            <p>Premium quality services at competitive pricing with no hidden costs.</p>
+          </div>
+
+          <div class="choose-card glassmorphism reveal-stagger-item">
+            <div class="choose-icon-wrap"><i data-lucide="clock"></i></div>
+            <h3>Fast Delivery</h3>
+            <p>Projects delivered on time without compromising quality through efficient workflow and agile methodology.</p>
+          </div>
+
+          <div class="choose-card glassmorphism reveal-stagger-item">
+            <div class="choose-icon-wrap"><i data-lucide="trending-up"></i></div>
+            <h3>Scalable Solutions</h3>
+            <p>Built to support future growth and expansion with flexible architecture that adapts to your needs.</p>
+          </div>
+
+          <div class="choose-card glassmorphism reveal-stagger-item">
+            <div class="choose-icon-wrap"><i data-lucide="phone-call"></i></div>
+            <h3>Dedicated Support</h3>
+            <p>Continuous maintenance and technical assistance whenever you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION SECTION -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="cta-title gradient-text reveal-up">Ready To Start Your Project?</h2>
+        <p class="cta-desc reveal-up">Let's build a modern, high-performing website that helps your business grow.</p>
+        <div class="cta-btns reveal-up">
+          <a href="contact.html" class="btn btn-accent btn-lg">Get Free Quote <i data-lucide="arrow-right"></i></a>
+          <a href="contact.html" class="btn btn-secondary btn-lg">Contact Us <i data-lucide="mail"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOSTING PACKAGES SECTION -->
+    <section class="section-padding hosting-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Hosting Solutions</span>
+          <h2 class="section-title">Web Hosting Packages</h2>
+          <p class="section-desc">Reliable, secure, and high-performance hosting solutions designed for startups, businesses, and enterprise websites.</p>
+        </div>
+
+        <div class="pricing-grid reveal-stagger-parent">
+          
+          <!-- Starter Hosting -->
+          <div class="pricing-card glassmorphism reveal-stagger-item">
+            <i data-lucide="rocket" class="plan-icon-lg"></i>
+            <div class="plan-name">STARTER HOSTING</div>
+            <div class="plan-description">Suitable for startups and small business websites.</div>
+            
+            <div class="price-val-wrap">
+              <span class="price-currency">₨</span>
+              <span class="price-val" data-usd-yearly="40" data-pkr-yearly="12000">12,000</span>
+              <span class="price-suffix">/ Year</span>
+            </div>
+            
+            <ul class="pricing-features-list">
+              <li><i data-lucide="check"></i> 1 Free .com Domain</li>
+              <li><i data-lucide="check"></i> 1 cPanel Account</li>
+              <li><i data-lucide="check"></i> 2 GB RAM</li>
+              <li><i data-lucide="check"></i> 90 GB NVMe SSD Storage</li>
+              <li><i data-lucide="check"></i> 3 Domain Addons</li>
+              <li><i data-lucide="check"></i> Free SSL Certificates</li>
+              <li><i data-lucide="check"></i> 3 MySQL Databases Per Website</li>
+              <li><i data-lucide="check"></i> 5 Email Accounts Per Website</li>
+              <li><i data-lucide="check"></i> FREE Daily Backups</li>
+              <li><i data-lucide="check"></i> DDoS Protection (5TB)</li>
+              <li><i data-lucide="check"></i> 2 FTP Accounts Per Website</li>
+              <li><i data-lucide="check"></i> 1-Click App Installer</li>
+              <li><i data-lucide="check"></i> Malware Protection</li>
+              <li><i data-lucide="check"></i> FREE Global CDN</li>
+              <li><i data-lucide="check"></i> Unlimited Bandwidth</li>
+            </ul>
+            
+            <a href="contact.html" class="btn btn-secondary">Get Hosting</a>
+          </div>
+
+          <!-- Business Hosting (Highlighted) -->
+          <div class="pricing-card glassmorphism highlighted reveal-stagger-item">
+            <div class="popular-tag">Most Popular</div>
+            <i data-lucide="star" class="plan-icon-lg"></i>
+            <div class="plan-name gradient-text-alt" style="font-weight: 800;">BUSINESS HOSTING</div>
+            <div class="plan-description">Suitable for growing businesses and company websites.</div>
+            
+            <div class="price-val-wrap">
+              <span class="price-currency">₨</span>
+              <span class="price-val" data-usd-yearly="53" data-pkr-yearly="16000">16,000</span>
+              <span class="price-suffix">/ Year</span>
+            </div>
+            
+            <ul class="pricing-features-list">
+              <li><i data-lucide="check"></i> 1 Free .com Domain</li>
+              <li><i data-lucide="check"></i> 1 cPanel Account</li>
+              <li><i data-lucide="check"></i> 2 GB RAM</li>
+              <li><i data-lucide="check"></i> 150 GB NVMe SSD Storage</li>
+              <li><i data-lucide="check"></i> 10 Domain Addons</li>
+              <li><i data-lucide="check"></i> Free SSL Certificates</li>
+              <li><i data-lucide="check"></i> 3 MySQL Databases Per Website</li>
+              <li><i data-lucide="check"></i> 15 Email Accounts Per Website</li>
+              <li><i data-lucide="check"></i> FREE Daily Backups</li>
+              <li><i data-lucide="check"></i> DDoS Protection (5TB)</li>
+              <li><i data-lucide="check"></i> 2 FTP Accounts Per Website</li>
+              <li><i data-lucide="check"></i> 1-Click App Installer</li>
+              <li><i data-lucide="check"></i> Malware Protection</li>
+              <li><i data-lucide="check"></i> FREE Global CDN</li>
+              <li><i data-lucide="check"></i> Unlimited Bandwidth</li>
+            </ul>
+            
+            <a href="contact.html" class="btn btn-accent btn-plan">Choose Plan</a>
+          </div>
+
+          <!-- Enterprise Hosting -->
+          <div class="pricing-card glassmorphism reveal-stagger-item">
+            <i data-lucide="shield" class="plan-icon-lg"></i>
+            <div class="plan-name">ENTERPRISE HOSTING</div>
+            <div class="plan-description">Suitable for large businesses and enterprise applications.</div>
+            
+            <div class="price-val-wrap">
+              <span class="price-currency">₨</span>
+              <span class="price-val" data-usd-yearly="67" data-pkr-yearly="20000">20,000</span>
+              <span class="price-suffix">/ Year</span>
+            </div>
+            
+            <ul class="pricing-features-list">
+              <li><i data-lucide="check"></i> 1 Free .com Domain</li>
+              <li><i data-lucide="check"></i> 1 cPanel Account</li>
+              <li><i data-lucide="check"></i> 4 GB RAM</li>
+              <li><i data-lucide="check"></i> Unlimited NVMe SSD Storage</li>
+              <li><i data-lucide="check"></i> 20 Domain Addons</li>
+              <li><i data-lucide="check"></i> Node.js Support</li>
+              <li><i data-lucide="check"></i> Free SSL Certificates</li>
+              <li><i data-lucide="check"></i> 20 MySQL Databases Per Website</li>
+              <li><i data-lucide="check"></i> 100 Email Accounts Per Website</li>
+              <li><i data-lucide="check"></i> FREE Daily Backups</li>
+              <li><i data-lucide="check"></i> DDoS Protection (5TB)</li>
+              <li><i data-lucide="check"></i> 2 FTP Accounts Per Website</li>
+              <li><i data-lucide="check"></i> 1-Click App Installer</li>
+              <li><i data-lucide="check"></i> Malware Protection</li>
+              <li><i data-lucide="check"></i> FREE Global CDN</li>
+              <li><i data-lucide="check"></i> Unlimited Bandwidth</li>
+            </ul>
+            
+            <a href="contact.html" class="btn btn-secondary">Contact Sales</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            Logic<span>Tech</span>
+            <div class="logo-dot"></div>
+          </a>
+          <p>Designing and developing premium digital environments that drive scale, authority, and structural stability.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon"><i data-lucide="twitter"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="github"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="instagram"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#process">Process</a></li>
+            <li><a href="index.html#portfolio">Portfolio</a></li>
+            <li><a href="pricing.html">Hosting & Pricing</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="pricing.html">Website Development</a></li>
+            <li><a href="services.html">E-Commerce</a></li>
+            <li><a href="services.html">Custom Software</a></li>
+            <li><a href="services.html">UI/UX Design</a></li>
+            <li><a href="services.html">SEO Optimization</a></li>
+            <li><a href="services.html">Hosting Solutions</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Contact Details</h4>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon-wrap"><i data-lucide="map-pin" class="footer-contact-icon"></i></span>
+              <span>100 Pine Street, Suite 400<br>San Francisco, CA 94111</span>
+            </li>
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon-wrap"><i data-lucide="mail" class="footer-contact-icon"></i></span>
+              <a href="mailto:hello@logictech.io" class="footer-contact-link">hello@logictech.io</a>
+            </li>
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon-wrap"><i data-lucide="phone" class="footer-contact-icon"></i></span>
+              <a href="tel:+14155552680" class="footer-contact-link">+1 (415) 555-2680</a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="footer-newsletter">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p>Subscribe to stay informed with modern tech trends and Logic Tech insights.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" placeholder="Your email address" class="newsletter-input" required>
+            <button type="submit" class="newsletter-btn"><i data-lucide="send"></i></button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Logic Tech. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">SLA Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/14155552680?text=Hello%20Logic%20Tech%2C%20I%20would%20like%20to%20discuss%20my%20project." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- Back to top button -->
+  <button class="back-to-top"><i data-lucide="arrow-up"></i></button>
+
+  <!-- Scripts -->
+  <!-- Lenis for Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+  <!-- GSAP & Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
